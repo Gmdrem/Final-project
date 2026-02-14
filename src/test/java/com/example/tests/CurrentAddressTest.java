@@ -1,43 +1,39 @@
-package com.example.tests;
+package com.example.tests; //Указывает, что класс лежит в пакете tests
 
-import com.codeborne.selenide.Configuration;
-import com.example.pages.PracticeFormPage;
-import io.qameta.allure.junit5.AllureJunit5;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import com.codeborne.selenide.Configuration; //Конфигурация Selenide (браузер, таймауты и т.д.)
+import com.example.pages.PracticeFormPage; //Подключение Page Object
+import io.qameta.allure.junit5.AllureJunit5; //Интеграция Allure с JUnit 5
+import org.junit.jupiter.api.extension.ExtendWith; //Подключаем Allure к JUnit
+import org.junit.jupiter.api.BeforeAll; //Аннотация @BeforeAll
+import org.junit.jupiter.api.Test; //Аннотация @Test
 import io.qameta.allure.Severity;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
 import io.qameta.allure.Description;
 import io.qameta.allure.SeverityLevel;
-import org.openqa.selenium.PageLoadStrategy;
-import org.openqa.selenium.chrome.ChromeOptions;
-import io.qameta.allure.selenide.AllureSelenide;
-import static com.codeborne.selenide.logevents.SelenideLogger.addListener;
+import org.openqa.selenium.PageLoadStrategy; //Настройки браузера Chrome
+import org.openqa.selenium.chrome.ChromeOptions; //Настройки браузера Chrome
+import io.qameta.allure.selenide.AllureSelenide; //Класс-слушатель (listener), который связывает Selenide с Allure.
+import static com.codeborne.selenide.logevents.SelenideLogger.addListener; //статический импорт метода addListener из класса SelenideLogger.
 
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.logevents.SelenideLogger.step;
+import static com.codeborne.selenide.Selenide.$; //Статические импорты → короткий и читаемый код
+import static com.codeborne.selenide.Condition.*; //Статические импорты → короткий и читаемый код
 
 @Epic("Practice Form")
 @Feature("Current Address field")
-@ExtendWith(AllureJunit5.class)
+@ExtendWith(AllureJunit5.class) //Подключает Allure к JUnit
 public class CurrentAddressTest {
 
-    @BeforeAll
+    @BeforeAll //настройка окружения
     static void setup() {
-        ChromeOptions options = new ChromeOptions();
-        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-
-        Configuration.browser = "chrome";
-        Configuration.browserSize = "1920x1080";
+        ChromeOptions options = new ChromeOptions(); //это класс Selenium, передающий параметры браузеру Chrome
+        options.setPageLoadStrategy(PageLoadStrategy.EAGER); //Конфигурация Selenide, EAGER ждет:  загрузку HTML
+        Configuration.browser = "chrome"; //Браузер
+        Configuration.browserSize = "1920x1080"; //Разрешение
         Configuration.browserCapabilities = options;
-        Configuration.timeout = 10000;
-
-        // медленный ввод для наглядности
-        Configuration.fastSetValue = false;
+        Configuration.timeout = 10000; //Таймаут ожидания 10 секунд
+        Configuration.fastSetValue = false;   // медленный ввод для наглядности
 
         addListener("AllureSelenide", new AllureSelenide()
                 .screenshots(true)
@@ -46,18 +42,18 @@ public class CurrentAddressTest {
 
     // ------------------ ВАЛИДНЫЕ ЗАПОЛНЕНИЯ ------------------
     @Test
-    @Story("Ввод латиницы")
-    @Severity(SeverityLevel.CRITICAL)
-    @Description("Проверка ввода латинских символов в поле Current Address")
+    @Story("Ввод латиницы") //Наименование сценария
+    @Severity(SeverityLevel.CRITICAL) //Приоритет бага
+    @Description("Проверка ввода латинских символов в поле Current Address") //Описание в аллюре
     void currentAddressLatin() throws InterruptedException {
-        PracticeFormPage form = new PracticeFormPage().openPage();
+        PracticeFormPage form = new PracticeFormPage().openPage(); //Создаём Page Object и Открываем страницу
 
-        form.setCurrentAddress("123 Main Street");
+        form.setCurrentAddress("123 Main Street"); //Ввод значения
         Thread.sleep(1000);
-        form.submitForm();
+        form.submitForm(); //Отправка формы
         Thread.sleep(1000);
 
-        $("#currentAddress").shouldHave(value("123 Main Street"));
+        $("#currentAddress").shouldHave(value("123 Main Street")); //Проверка результата
     }
 
     @Test

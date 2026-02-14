@@ -21,9 +21,8 @@ public class LastNameTest {
         Configuration.browserSize = "1920x1080";
         Configuration.browserCapabilities = options;
         Configuration.timeout = 10000;
+        Configuration.fastSetValue = false;         // медленный ввод для наглядности
 
-        // медленный ввод для наглядности
-        Configuration.fastSetValue = false;
     }
 
     // ------------------ Тесты корректного заполнения ------------------
@@ -94,7 +93,8 @@ public class LastNameTest {
     }
 
     // ------------------ Тест валидации пустого поля ------------------
-
+    // В первом варианте создаётся переменная form, и тест пишется пошагово
+    // Во втором варианте используется цепочка вызовов (fluent interface) читается как сценарий.
     @Test
     void lastNameEmpty() {
         new PracticeFormPage()
@@ -102,9 +102,9 @@ public class LastNameTest {
                 .clearLastName()
                 .submitForm();
 
-        // поле пустое
+        // Проверяем, что поле пустое и браузер считает его invalid
         $("#lastName").shouldBe(empty);
-
+        // validationMessage содержит текст ошибки браузера
         // браузерная HTML5 валидация
         $("#lastName").shouldHave(attributeMatching("validationMessage", ".+"));
     }

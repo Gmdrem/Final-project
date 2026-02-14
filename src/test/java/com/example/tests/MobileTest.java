@@ -22,9 +22,7 @@ public class MobileTest {
         Configuration.browserSize = "1920x1080";
         Configuration.browserCapabilities = options;
         Configuration.timeout = 10000;
-
-        // медленный ввод
-        Configuration.fastSetValue = false;
+        Configuration.fastSetValue = false;         // медленный ввод
     }
 
     // ------------------ НЕВАЛИДНЫЕ MOBILE ------------------

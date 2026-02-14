@@ -1,24 +1,30 @@
 package com.example.pages;
-import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.SelenideElement; //Selenide — библиотека для автоматизации браузера
 import com.codeborne.selenide.Condition;
-import io.qameta.allure.Step;
+import io.qameta.allure.Step; //аннотации для отчётов Allure, чтобы шаги теста красиво отображались
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.*;
-import java.io.File;
+import java.io.File; //для загрузки файлов
+
 public class PracticeFormPage {
 
     @Step("Открыть страницу Practice Form")
     public PracticeFormPage openPage() {
-        open("https://demoqa.com/automation-practice-form");
-        return this;
+        open("https://demoqa.com/automation-practice-form"); //Открывает страницу
+        return this; //Возвращает this страницу.
     }
 
     // -------- First Name --------
 
     @Step("Ввести First Name: {value}")
     public PracticeFormPage setFirstName(String value) {
-        $("#firstName").setValue(value);
+        $("#firstName").setValue(value); //Метод вводит текст и проверяют его наличие.
+        return this;
+    }
+    @Step("Очистить First Name: {value}")
+    public PracticeFormPage clearFirstName() {
+        $("#firstName").clear();
         return this;
     }
 
@@ -26,30 +32,30 @@ public class PracticeFormPage {
 
     @Step("Отправить форму")
     public PracticeFormPage submitForm() {
-        $("#submit").scrollTo().shouldBe(visible, enabled).click();
-        return this;
+        $("#submit").scrollTo().shouldBe(visible, enabled).click(); //Скроллит до кнопки и нажимает
+        return this; //Возвращает this для цепочки вызовов
     }
 
     @Step("Проверить, что ошибка First Name отображается")
     public PracticeFormPage firstNameErrorShouldBeVisible() {
         $("#firstName-error").shouldBe(Condition.visible);
-        return this;
+        return this; //проверяет, что на странице отображается сообщение об ошибке для поля First Name
     }
 
     public PracticeFormPage firstNameShouldBe(String expected) {
         $("#firstName").shouldHave(Condition.value(expected));
-        return this;
+        return this; //проверяет, что в поле First Name содержится конкретное значение expected
     }
 
     public PracticeFormPage firstNameShouldNotContainDigits() {
         $("#firstName").shouldNotHave(Condition.matchText("\\d"));
-        return this;
+        return this;//проверяет, что в поле First Name нет цифр
     }
 
     public PracticeFormPage firstNameShouldNotContainSymbols() {
         $("#firstName").shouldNotHave(
                 Condition.matchText("[^a-zA-Zа-яА-Я ]")
-        );
+        ); //проверяет, что в поле First Name нет символов и специальных знаков
         return this;
     }
 
@@ -57,13 +63,13 @@ public class PracticeFormPage {
 
     @Step("Ввести Last Name: {value}")
     public PracticeFormPage setLastName(String value) {
-        $("#lastName").setValue(value);
+        $("#lastName").setValue(value); //Ввод фамилии
         return this;
     }
 
     @Step("Очистить поле Last Name")
     public PracticeFormPage clearLastName() {
-        $("#lastName").clear();
+        $("#lastName").clear(); //Очистка фамилии
         return this;
     }
 
@@ -71,13 +77,13 @@ public class PracticeFormPage {
 
     @Step("Ввести Email: {value}")
     public PracticeFormPage setEmail(String value) {
-        $("#userEmail").setValue(value);
+        $("#userEmail").setValue(value); //Вводит данные почты
         return this;
     }
 
     @Step("Очистить поле Email")
     public PracticeFormPage clearEmail() {
-        $("#userEmail").clear();
+        $("#userEmail").clear(); //чищает его от текста, который был введён.
         return this;
     }
 
@@ -85,26 +91,22 @@ public class PracticeFormPage {
 
     @Step("Выбрать пол: Male")
     public PracticeFormPage selectGenderMale() {
-        $("#gender-radio-1").parent().click();
+        $("#gender-radio-1").parent().click(); //Выбирает мужской пол
         return this;
     }
 
     @Step("Выбрать пол: Female")
     public PracticeFormPage selectGenderFemale() {
-        $("#gender-radio-2").parent().click();
+        $("#gender-radio-2").parent().click(); //Выбирает женский пол
         return this;
     }
 
     @Step("Выбрать пол: Other")
     public PracticeFormPage selectGenderOther() {
-        $("#gender-radio-3").parent().click();
+        $("#gender-radio-3").parent().click(); //Выбирает остальной пол
         return this;
     }
 
-    public PracticeFormPage clearFirstName() {
-        $("#firstName").clear();
-        return this;
-    }
 
     // -------- Mobile --------
 

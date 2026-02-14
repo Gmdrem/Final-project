@@ -2,6 +2,7 @@ package com.example.tests;
 
 import com.codeborne.selenide.Configuration;
 import com.example.pages.PracticeFormPage;
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -29,21 +30,24 @@ public class PictureTest {
     // ------------------ Тесты загрузки Picture ------------------
 
     @Test
+    @Description("Проверка файла формата .jpg") //Описание в аллюре
     void uploadJpgFile() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
         File file = new File(getClass().getClassLoader().getResource("images.jpg").toURI());
-
-        // 1. Нажимаем кнопку Select File и загружаем JPG
-        form.uploadPicture(file);
+         //Находим файл images.jpg в папке resources проекта И
+        // Используем getClass().getClassLoader().getResource(...) → корректный путь к ресурсу внутри проекта
+         // toURI() → конвертируем URL в URI, чтобы можно было создать объект File
+        form.uploadPicture(file); //Нажимаем кнопку Select File и загружаем JPG
 
         Thread.sleep(1000);
 
-        // Проверяем, что имя файла отображается
-        $("#uploadPicture").should(exist);
-    }
+        $("#uploadPicture").should(exist); // Проверяем, что имя файла отображается
+    } //Проверка через Selenide: элемент input с ID uploadPicture существует на странице
+    // не проверяем содержимое файла, только факт загрузки
 
     @Test
+    @Description("Проверка файла формата .pdf") //Описание в аллюре
     void uploadPdfFile() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
@@ -59,6 +63,7 @@ public class PictureTest {
     }
 
     @Test
+    @Description("Проверка файла формата .jpg с большим размером") //Описание в аллюре
     void uploadLargeFile() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
@@ -71,6 +76,7 @@ public class PictureTest {
     }
 
     @Test
+    @Description("Проверка добавления двух файлов разного формата ") //Описание в аллюре
     void uploadMultipleFilesNotAllowed() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
@@ -84,10 +90,13 @@ public class PictureTest {
         form.uploadPicture(file2); // повторная загрузка
 
         // Проверяем, что поле не содержит сразу 2 файла
-        $("#uploadPicture").should(exist);
+        $("#uploadPicture").should(exist); //Проверяет что факт загрузки есть
+     //   $("#uploadPicture").shouldHave(text("document.pdf"));
+        //Проверяет что не загружен первый файл
     }
 
     @Test
+    @Description("Проверка замены одного файла другим (Некорректные) ") //Описание в аллюре
     void reuploadFile() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
@@ -101,16 +110,15 @@ public class PictureTest {
 
         $("#uploadPicture").should(exist);
     }
-
     @Test
+    @Description("Сабмит формы без загрузки файла") //Описание в аллюре
     void pictureCanBeEmpty() throws Exception {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Просто сабмитим форму без загрузки
-        form.submitForm();
+        form.submitForm(); // Просто сабмитим форму без загрузки
         Thread.sleep(500);
 
-        // Проверяем, что форма не падает и страница загружена
-        $("#submit").should(exist);
-    }
+        $("#submit").should(exist);  // Проверяем, что кнопка доступна
+        $("#uploadPicture").shouldNotHave(attributeMatching("validationMessage", ".+"));
+    }  // Проверяем, что форма не падает и страница загружена
 }

@@ -2,6 +2,7 @@ package com.example.tests;
 
 import com.codeborne.selenide.Configuration;
 import com.example.pages.PracticeFormPage;
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.PageLoadStrategy;
@@ -28,85 +29,82 @@ public class StateCityTest {
     // ------------------ ВАЛИДНЫЕ ВАРИАНТЫ ------------------
 
     @Test
+    @Description("Проверяет зависимость активности City от State") //Описание в аллюре
     void selectStateAndCity() throws InterruptedException {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Выбираем страну
-        form.selectState("NCR");
+        form.selectState("NCR"); // Выбираем страну
         Thread.sleep(1000);
 
-        // Проверяем, что поле City стало активным
-        $("#city input").shouldBe(enabled);
+        $("#city input").shouldBe(enabled); // Проверяем, что поле City стало активным
 
-        // Выбираем город
-        form.selectCity("Delhi");
+        form.selectCity("Delhi");  // Выбираем город
         Thread.sleep(1000);
 
-        // Проверяем, что выбранный город корректен
-        $("#city").shouldHave(text("Delhi"));
-    }
+        $("#city").shouldHave(text("Delhi")); // Проверяем, что выбранный город корректен
+    } //Тут проверяется и зависимость City от State, и корректность выбора конкретного города.
 
     @Test
+    @Description("Проверяет, что поле city активен после выбора State") //Описание в аллюре
     void cityActivationDependsOnState() throws InterruptedException {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Сначала City неактивен
-        $("#city input").shouldBe(disabled);
+        $("#city input").shouldBe(disabled);  // Сначала City неактивен
         Thread.sleep(1000);
 
-        // Выбираем State
-        form.selectState("Uttar Pradesh");
+        form.selectState("Uttar Pradesh");  // Выбираем State
         Thread.sleep(1000);
 
-        // После выбора State City активен
-        $("#city input").shouldBe(enabled);
-    }
+        $("#city input").shouldBe(enabled); // После выбора State City активен, но поле не заполнено
+        $("#city .css-1uccc91-singleValue").shouldNot(exist); //Проверяет что поле пустое
+
+    } //Проверить только зависимость активности City от выбора State, без выбора конкретного города.
 
     @Test
+    @Description("Проверяет сброс поля City при смене State.(Тут дефект фронта)") //Описание в аллюре
     void changeStateAfterCitySelected() throws InterruptedException {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Выбираем State и City
-        form.selectState("NCR");
+        form.selectState("NCR");  // Выбираем State
         Thread.sleep(1000);
-        form.selectCity("Gurgaon");
-        Thread.sleep(1000);
-
-        // Меняем State
-        form.selectState("Uttar Pradesh");
+        form.selectCity("Gurgaon"); // Выбираем City
         Thread.sleep(1000);
 
-        // Проверяем, что City сбросился (не выбран)
-        $("#city input").shouldBe(empty);
+        form.selectState("Uttar Pradesh");   // Меняем State
+        Thread.sleep(1000);
+
+        $("#city input").shouldBe(empty);  // Проверяем, что City сбросился (не выбран)
+        $("#city .css-1uccc91-singleValue").shouldNot(exist); //Должна упасть ошибка!!!
     }
 
     // ------------------ НЕВАЛИДНЫЕ/ОБЯЗАТЕЛЬНЫЕ ПОЛЯ ------------------
 
     @Test
+    @Description("Сабмитим форму без выбора State.") //Описание в аллюре
     void stateCannotBeEmpty() throws InterruptedException {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Нажимаем Submit без выбора State
-        form.submitForm();
+        form.submitForm();         // Нажимаем Submit без выбора State
         Thread.sleep(1000);
 
-        // Проверка, что поле State не выбрано
-        $("#state input").shouldBe(empty);
-    }
+        $("#state input").shouldBe(empty);  // Проверка, что поле State не выбрано
+        $("#city .css-1uccc91-singleValue").shouldNot(exist); //Проверяет что поле city пустое
+
+    } //В Selenide / JUnit это делается просто: достаточно нажать Submit и не делать никаких дополнительных проверок,
+    // потому что если бы страница упала или произошёл JavaScript/серверный сбой, тест сам бы упал с исключением.
 
     @Test
+    @Description("Выбираем State, не выбираем City.") //Описание в аллюре
     void cityCannotBeEmpty() throws InterruptedException {
         PracticeFormPage form = new PracticeFormPage().openPage();
 
-        // Выбираем State
-        form.selectState("NCR");
+        form.selectState("NCR");  // Выбираем State
         Thread.sleep(1000);
 
-        // Нажимаем Submit без выбора City
-        form.submitForm();
+        form.submitForm();  // Нажимаем Submit без выбора City
         Thread.sleep(1000);
 
-        // Проверка, что поле City пустое
-        $("#city input").shouldBe(empty);
+        $("#city input").shouldBe(empty); // Проверка, что поле City пустое
+        $("#city .css-1uccc91-singleValue").shouldNot(exist); //Проверяет что поле city пустое
     }
 }
