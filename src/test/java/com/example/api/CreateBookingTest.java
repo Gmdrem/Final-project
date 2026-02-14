@@ -1,11 +1,12 @@
-package com.example.api;
+package com.example.api; //Пакет для API-тестов
 
-import io.restassured.http.ContentType;
-import org.junit.jupiter.api.Test;
-import io.qameta.allure.*;
-import static io.restassured.RestAssured.*;
-import static org.hamcrest.Matchers.*;
+import io.restassured.http.ContentType; //Enum RestAssured с типами контента
+import org.junit.jupiter.api.Test; //Аннотация JUnit 5
+import io.qameta.allure.*; //Аннотации Allure
+import static io.restassured.RestAssured.*; //Static import методов RestAssured
+import static org.hamcrest.Matchers.*; //Используются в .body() для проверок ответа
 
+//Класс тестов создания бронирования.
 public class CreateBookingTest extends BaseTest { // Класс наследуется от BaseTest
 
     @Test
@@ -32,7 +33,7 @@ public class CreateBookingTest extends BaseTest { // Класс наследуе
                 .contentType(ContentType.JSON) //Отправка json на сервер
                 .body(requestBody) // Тело запроса
                 .when() //Когда шлю тело
-                .post("/booking") //Метод POST-запрос на /booking
+                .post("/booking") //Метод POST-запрос на /booking (Создание брони)
                 .then() //Сделал запрос и ожидаю ответ
                 .log().all() // Логируем ответ
                 .statusCode(200) //Тогда успешная отправка 200 код
@@ -43,9 +44,10 @@ public class CreateBookingTest extends BaseTest { // Класс наследуе
                 .body("booking.bookingdates.checkin", equalTo("2026-01-15"))
                 .body("booking.bookingdates.checkout", equalTo("2026-01-20"))
                 .body("booking.additionalneeds", equalTo("Breakfast"));
-    } // В ответе JSON поле booking.наименование пол должно быть, то значение которое мы отправили
+    } // Мы отправляем корректный JSON, ожидаем 200 OK и проверяем, что сервер вернул те же данные, которые мы отправили
     // То есть это положительный сценарий, мы отправили корректный запрос на сервер,
     // получили 200 ответ с корректными данными
+
     @Test
     @Story("Negative booking creation")
     @Severity(SeverityLevel.NORMAL)
@@ -66,5 +68,5 @@ public class CreateBookingTest extends BaseTest { // Класс наследуе
                 .then() //Запрос выполнен теперь жду ответа
                 .log().all() // Логируем ответ
                 .statusCode(500); // API возвращает 500 при неполных данных
-    }
+    } //отправляем неполный JSON и проверяем, что сервер возвращает ошибку
 }

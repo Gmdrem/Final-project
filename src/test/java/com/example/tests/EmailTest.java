@@ -21,9 +21,7 @@ public class EmailTest {
         Configuration.browserSize = "1920x1080";
         Configuration.browserCapabilities = options;
         Configuration.timeout = 10000;
-
-        // медленный ввод
-        Configuration.fastSetValue = false;
+        Configuration.fastSetValue = false;   // медленный ввод для наглядности
     }
 
     // ------------------ ВАЛИДНЫЕ EMAIL ------------------
@@ -40,7 +38,7 @@ public class EmailTest {
 
         $("#userEmail").shouldHave(value("test@test.com"))
                 .shouldNotHave(attributeMatching("validationMessage", ".+"));
-    }
+    } // проверяем, что браузер не показывает встроенную ошибку валидации. //HTML5 валидация
 
     // 3. Email с цифрами
     @Test
@@ -79,7 +77,7 @@ public class EmailTest {
                 .submitForm();
 
         $("#userEmail").shouldHave(attributeMatching("validationMessage", ".+"));
-    }
+    } // проверяем, что браузер показывает встроенную ошибку валидации.
 
     // 4. Символы
     @Test

@@ -8,9 +8,6 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.PageLoadStrategy;
 import static com.codeborne.selenide.Selenide.$; // для $
 import com.codeborne.selenide.Condition; // для Condition
-
-
-import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Condition.*;
 
 public class FirstNameTest {
@@ -24,9 +21,7 @@ public class FirstNameTest {
         Configuration.browserSize = "1920x1080";
         Configuration.browserCapabilities = options;
         Configuration.timeout = 10000;
-
-        // ввод текста медленно, а не сразу вставкой
-        Configuration.fastSetValue = false;
+        Configuration.fastSetValue = false;          // ввод текста медленно, а не сразу вставкой
     }
 
     // ------------------ Тесты корректного заполнения ------------------
@@ -41,7 +36,7 @@ public class FirstNameTest {
         Thread.sleep(1000); // наглядно видим результат
 
         $("#firstName").shouldHave(value("John"))
-                .shouldNotHave(cssClass("is-invalid"));
+                .shouldNotHave(cssClass("is-invalid")); //проверяется через CSS-класс фронтенда
     }
 
     @Test
@@ -54,7 +49,7 @@ public class FirstNameTest {
         Thread.sleep(1000);
 
         $("#firstName").shouldHave(value("Иван"))
-                .shouldNotHave(cssClass("is-invalid"));
+                .shouldNotHave(cssClass("is-invalid")); //проверяется через CSS-класс фронтенда
     }
 
     @Test
@@ -67,7 +62,7 @@ public class FirstNameTest {
         Thread.sleep(1000);
 
         $("#firstName").shouldHave(value("John Paul"))
-                .shouldNotHave(cssClass("is-invalid"));
+                .shouldNotHave(cssClass("is-invalid")); //проверяется через CSS-класс фронтенда
     }
 
     @Test
@@ -80,7 +75,7 @@ public class FirstNameTest {
         Thread.sleep(1000);
 
         $("#firstName").shouldHave(value("John123"))
-                .shouldNotHave(cssClass("is-invalid"));
+                .shouldNotHave(cssClass("is-invalid")); //проверяется через CSS-класс фронтенда
     }
 
     @Test
@@ -93,18 +88,19 @@ public class FirstNameTest {
         Thread.sleep(1000);
 
         $("#firstName").shouldHave(value("@John!"))
-                .shouldNotHave(cssClass("is-invalid"));
+                .shouldNotHave(cssClass("is-invalid")); //проверяется через CSS-класс фронтенда
     }
 
     // ------------------ Тест валидации пустого поля ------------------
-
+    // В первом варианте создаётся переменная form, и тест пишется пошагово
+    // Во втором варианте используется цепочка вызовов (fluent interface) читается как сценарий.
 
     @Test
     void firstNameEmpty() {
         new PracticeFormPage()
-                .openPage()
-                .clearFirstName()
-                .submitForm();
+                .openPage() //Открываем страницу
+                .clearFirstName() //Очищаем поле First Name
+                .submitForm(); //Отправляем форму
 
         // Проверяем, что поле пустое и браузер считает его invalid
         $("#firstName").shouldBe(Condition.empty); // поле пустое
